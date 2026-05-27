@@ -268,6 +268,18 @@ FIXTURES: list[dict[str, Any]] = [
         "provenance_strength": 0.75,
         "requested_task_surface": "task_seed",
     },
+    # reviewer_escalation: boolean smuggled into a numeric field. Because bool
+    # subclasses int, True/False would otherwise coerce to 1.0/0.0 and silently
+    # route; the explicit bool guard in _validate rejects it instead.
+    {
+        "receipt_id": "rcpt-010",
+        "provenance_strength": True,
+        "actionability": 0.80,
+        "freshness_hours": 6,
+        "contradiction_flag": False,
+        "privacy_flag": False,
+        "requested_task_surface": "task_seed",
+    },
 ]
 
 
